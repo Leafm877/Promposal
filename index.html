@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prom?</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #ffe6f2;
+            text-align: center;
+            overflow: hidden; /* Prevents scrollbars during confetti */
+        }
+        h1 { color: #ff4d94; font-size: 2.5rem; }
+        .buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            z-index: 10; /* Keeps buttons above confetti */
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        #yesBtn { background-color: #4CAF50; color: white; }
+        #noBtn { background-color: #f44336; color: white; }
+        
+        .success-msg {
+            font-size: 5rem;
+            color: #ff4d94;
+            animation: bounce 0.5s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <h1 id="question">Will You Go To Prom With Me? 💃🕺</h1>
+        <div class="buttons" id="btnGroup">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onclick="growYes()">No</button>
+        </div>
+    </div>
+
+    <script>
+        let yesSize = 18;
+        let paddingSize = 15;
+
+        function growYes() {
+            yesSize += 25; 
+            paddingSize += 10;
+            
+            const yesBtn = document.getElementById('yesBtn');
+            yesBtn.style.fontSize = yesSize + "px";
+            yesBtn.style.padding = paddingSize + "px " + (paddingSize * 2) + "px";
+
+            if (yesSize > 250) {
+                document.getElementById('noBtn').style.display = 'none';
+            }
+        }
+
+        function celebrate() {
+            // 1. Change the text to a big Yay!
+            document.getElementById('container').innerHTML = "<h1 class='success-msg'>YAY!! ✨❤️</h1>";
+            
+            // 2. Fire the confetti
+            var duration = 5 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+              confetti({
+                particleCount: 7,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: ['#ff4d94', '#ffffff', '#4CAF50']
+              });
+              confetti({
+                particleCount: 7,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: ['#ff4d94', '#ffffff', '#4CAF50']
+              });
+
+              if (Date.now() < end) {
+                requestAnimationFrame(frame);
+              }
+            }());
+        }
+    </script>
+</body>
+</html>
